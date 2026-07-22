@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2학년 바로가기</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard",-apple-system,sans-serif;background:#fbf9f4;color:#2a2a28;min-height:100vh;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:48px 20px 64px}
+.head{text-align:center;margin-bottom:36px}
+.logo-badge{width:76px;height:76px;margin:0 auto 20px;background:#26332e;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(38,51,46,.16)}
+.logo-badge img{width:46px;height:auto}
+.head .eyebrow{font-size:20px;font-weight:600;color:#4a6358;letter-spacing:.02em;margin-bottom:8px}
+.head h1{font-size:26px;font-weight:800;line-height:1.35;margin-bottom:10px}
+.head p{font-size:15px;color:#6b6a63;line-height:1.6}
+.cards{display:flex;flex-direction:column;gap:14px}
+.card{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #ece8dd;border-radius:20px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(40,30,10,.04);transition:transform .15s, box-shadow .15s}
+.card:active{transform:scale(.98)}
+@media (hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(40,30,10,.09)}}
+.icon{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.icon svg{width:26px;height:26px}
+.body{flex:1;min-width:0}
+.body .name{font-size:17px;font-weight:700;margin-bottom:4px}
+.body .desc{font-size:13.5px;color:#6b6a63;line-height:1.5}
+.go{flex:none;color:#b8b4a6}
+.go svg{width:20px;height:20px}
+footer{text-align:center;margin-top:40px;font-size:20px;color:#a6a296}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head">
+<div class="logo-badge"><img src="uploads/logo.png" alt="덕인고 로고"></div>
+<div class="eyebrow">목포덕인고 2학년</div>
+<h1>필요할 때 바로 여는<br>학생 바로가기</h1>
+<p>아래 항목을 눌러 바로 접속하세요.</p>
+</div>
+<div class="cards" id="cards"></div>
+<footer>목포덕인고등학교 2학년 학생용</footer>
+</div>
+<script>
+const ITEMS = [
+  { name:"활동기록시스템", desc:"활동이 끝나면 바로 여기에 기록하세요", color:"#79c2a6", bg:"#e9f5ef",
+    url:"https://script.google.com/macros/s/AKfycbxhctmbjtOKDoU0hoZwOjQh3eXiYuc2WJIXuaTzfJpcKAXASIhy8xMIFuhoMzWPV4Ow/exec",
+    icon:'<path d="M5 19l1.2-4.2L16 5l3 3-9.8 9.8L5 19z"/><path d="M14 7l3 3"/>' },
+  { name:"학년특색프로그램", desc:"나의 질문에서 탐구로 — 2학년 특색활동", color:"#d4b277", bg:"#f8f0e0",
+    url:"https://deogin-project.firebaseapp.com",
+    icon:'<path d="M9.2 17h5.6"/><path d="M10 20h4"/><path d="M12 3.2a5.6 5.6 0 0 0-3.6 9.9c.7.7 1 1.3 1.1 2.4h5a3.6 3.6 0 0 1 1.1-2.4A5.6 5.6 0 0 0 12 3.2z"/>' },
+  { name:"과목선택 시스템", desc:"현재 3학년 교육과정 과목선택 시스템", color:"#b298df", bg:"#f0eaf9",
+    url:"https://script.google.com/macros/s/AKfycbw7VqCOpeZL4-d-jrgsDIxW1uMuM-h7asXF5ZXLeNXmap6JcedWyJ8vLIl958YZEEZa/exec",
+    icon:'<path d="M9.5 6.4h10M9.5 12h10M9.5 17.6h10"/><path d="M4 5.6 5.3 7 7.4 4.7M4 11.2l1.3 1.4 2.1-2.3M4 16.8l1.3 1.4 2.1-2.3"/>' },
+  { name:"2028 대입 전형시행계획", desc:"대학별 전형 정보·변화 내용 확인", color:"#8fb0e8", bg:"#e9f0fb",
+    url:"https://seungjun5601-dot.github.io/2028-admission/",
+    icon:'<path d="M5.5 21V4"/><path d="M5.5 4.5h11l-2.3 3.6 2.3 3.6h-11"/>' },
+];
+document.getElementById("cards").innerHTML = ITEMS.map(it => `
+  <a class="card" href="${it.url}" target="_blank" rel="noopener">
+    <div class="icon" style="background:${it.bg};color:${it.color}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${it.icon}</svg>
+    </div>
+    <div class="body">
+      <div class="name">${it.name}</div>
+      <div class="desc">${it.desc}</div>
+    </div>
+    <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></div>
+  </a>
+`).join("");
+</script>
+</body>
+</html>
